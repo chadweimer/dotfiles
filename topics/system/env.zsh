@@ -9,7 +9,9 @@ elif (( $+commands[nano] )); then
 fi
 
 # Use $XDG_CONFIG_HOME for ansible configuration
-export ANSIBLE_INVENTORY="${XDG_CONFIG_HOME:-$HOME/.config}"/ansible/inventory.yaml
+if [[ -f "${XDG_CONFIG_HOME:-$HOME/.config}/ansible/inventory.yaml" ]]; then
+  export ANSIBLE_INVENTORY="${XDG_CONFIG_HOME:-$HOME/.config}"/ansible/inventory.yaml
+fi
 
 if [[ -v XDG_RUNTIME_DIR && ! -v REMOTE_CONTAINERS ]]; then
   # Prefer GNOME Keyring as ssh agent, if available
