@@ -161,5 +161,6 @@
     "**/.forgejo/workflows/*.yml",
     "**/.forgejo/workflows/*.yaml"
   ],
-  "go.coverageOptions": "showUncoveredCodeOnly"
+  "go.coverageOptions": "showUncoveredCodeOnly",
+  "diffEditor.experimental.showMoves": true
 }
