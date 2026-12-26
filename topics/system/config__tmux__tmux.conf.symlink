@@ -1,0 +1,56 @@
+# ~/.config/tmux/tmux.conf for tmux 3.8
+# Made with https://tmux.app/config-generator/
+# Edit this config: https://tmux.app/config-generator/#file=xdg&defs=comment&nav=alt
+# Apply changes: tmux source-file ~/.config/tmux/tmux.conf  (or Prefix + r)
+
+# ── General ───────────────────────────────────────────────────────────
+# Mouse: click to select panes and windows, drag borders to resize, wheel scrolls
+# Already the default on tmux 3.8:
+# set -g mouse on
+# Number windows and panes from 1, so the first window is Prefix + 1
+set -g base-index 1
+setw -g pane-base-index 1
+# Renumber windows when one is closed (no gaps such as 1 2 4)
+set -g renumber-windows on
+# Lines of scrollback kept per pane (applies to panes created after this is set)
+set -g history-limit 50000
+# Wait only 10 ms after Esc, so Vim and Neovim react at once
+# Already the default on tmux 3.8 (it was 500 before 3.5):
+# set -s escape-time 10
+# Show messages for 2 seconds instead of 0.75
+set -g display-time 2000
+# Pass focus events to programs (Vim autoread, editors that save on blur)
+set -s focus-events on
+# Prefix + r reloads this file
+bind r source-file ~/.config/tmux/tmux.conf \; display-message "~/.config/tmux/tmux.conf reloaded"
+
+# ── Copy mode and clipboard ───────────────────────────────────────────
+# Copies are sent to your terminal's clipboard with OSC 52 when it supports it
+# Already the default:
+# set -s set-clipboard external
+
+# ── Panes and windows ─────────────────────────────────────────────────
+# Split panes in the current directory (Prefix + % and Prefix + ")
+bind % split-window -h -c "#{pane_current_path}"
+bind '"' split-window -v -c "#{pane_current_path}"
+# New windows open in the current directory too
+bind c new-window -c "#{pane_current_path}"
+# Alt + arrow keys move between panes without the prefix
+bind -n M-Left select-pane -L
+bind -n M-Right select-pane -R
+bind -n M-Up select-pane -U
+bind -n M-Down select-pane -D
+
+# ── Status line ───────────────────────────────────────────────────────
+# Redraw the status line every 5 seconds (default 15)
+set -g status-interval 5
+
+# ── Colors and terminal ───────────────────────────────────────────────
+# tmux 3.8 picks a light or dark theme from your terminal's background
+# Already the default:
+# set -s theme detect
+# TERM inside tmux: italics and 256 colors
+# Already the default when the tmux-256color terminfo entry exists:
+# set -g default-terminal "tmux-256color"
+# 24-bit true color when the outer terminal's TERM is xterm-256color (3.6+ also detects COLORTERM=truecolor)
+set -as terminal-features ",xterm-256color:RGB"
